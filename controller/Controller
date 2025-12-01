@@ -1,0 +1,20 @@
+<?php
+require_once "model/reclamation.php";
+
+class Controller {
+
+    public function store(){
+        if(isset($_POST['submit'])){
+            Reclamation::add(
+                $_POST['nom'],
+                $_POST['email'],
+                $_POST['message']
+            );
+            header("Location: index.php?success=1");
+        }
+    }
+
+    public function list(){
+        return Reclamation::getAll();
+    }
+}

@@ -1,0 +1,18 @@
+<?php
+require_once "config.php";
+
+class Reclamation {
+
+    public static function add($nom,$email,$message){
+        $db = Database::connect();
+        $sql = "INSERT INTO reclamations(nom,email,message) VALUES(?,?,?)";
+        $stmt = $db->prepare($sql);
+        $stmt->execute([$nom,$email,$message]);
+    }
+
+    public static function getAll(){
+        $db = Database::connect();
+        return $db->query("SELECT * FROM reclamations ORDER BY id DESC")->fetchAll();
+    }
+
+}

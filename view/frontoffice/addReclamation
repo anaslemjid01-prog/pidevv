@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Send Reclamation</title>
+    <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<h2>Send a Reclamation</h2>
+
+<form method="POST" action="index.php?action=store">
+    <input type="text" name="nom" placeholder="Your name" required>
+    <input type="email" name="email" placeholder="Email" required>
+
+    <textarea name="message" placeholder="Your reclamation message" required></textarea>
+
+    <button name="submit">Send</button>
+</form>
+
+<?php if(isset($_GET['success'])){ ?>
+<p class="success">Reclamation sent successfully ✅</p>
+<?php } ?>
+
+</body>
+</html>

@@ -1,0 +1,39 @@
+<?php
+require_once "../../controller/Controller.php";
+
+$controller = new ReclamationController();
+$reclamations = $controller->list();
+?>
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin - Reclamations</title>
+</head>
+<body>
+
+<h2>All Reclamations</h2>
+
+<table border="1">
+<tr>
+    <th>ID</th>
+    <th>Name</th>
+    <th>Email</th>
+    <th>Message</th>
+    <th>Date</th>
+</tr>
+
+<?php foreach($reclamations as $r){ ?>
+<tr>
+    <td><?= $r['id'] ?></td>
+    <td><?= $r['nom'] ?></td>
+    <td><?= $r['email'] ?></td>
+    <td><?= $r['message'] ?></td>
+    <td><?= $r['created_at'] ?></td>
+</tr>
+<?php } ?>
+
+</table>
+
+</body>
+</html>
